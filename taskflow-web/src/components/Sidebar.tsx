@@ -2,7 +2,7 @@ import { NavLink } from 'react-router'
 import { useQueryClient } from '@tanstack/react-query'
 import { ChevronsLeft, ChevronsRight, FolderKanban, Settings } from 'lucide-react'
 import { useProjects, prefetchTasks } from '../hooks/useTasks'
-import { useUiStore } from '../store/useUiStore'
+import { usePreferences } from '../context/PreferencesContext'
 
 const link = ({ isActive }: { isActive: boolean }) =>
   `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
@@ -14,8 +14,7 @@ const link = ({ isActive }: { isActive: boolean }) =>
 export function Sidebar() {
   const qc = useQueryClient()
   const { data: projects, isPending, isError } = useProjects()
-  const collapsed = useUiStore((s) => s.sidebarCollapsed)
-  const toggle = useUiStore((s) => s.toggleSidebar)
+  const { sidebarCollapsed: collapsed, toggleSidebar: toggle } = usePreferences()
 
   return (
     <nav aria-label="Primary" className={`flex shrink-0 flex-col border-r border-slate-200 bg-white p-3 transition-all dark:border-slate-800 dark:bg-slate-900 ${collapsed ? 'w-[4.5rem]' : 'w-64'}`}>

@@ -6,12 +6,12 @@ import { useQueryErrorResetBoundary } from '@tanstack/react-query'
 import { BoardColumn } from '../components/BoardColumn'
 import { FilterBar, initialFilters, type Filters } from '../components/FilterBar'
 import { useDeleteTask, useMoveTask, useProjects, useSuspenseTasks } from '../hooks/useTasks'
-import { useUiStore } from '../store/useUiStore'
+import { usePreferences } from '../context/PreferencesContext'
 import { STATUSES, type Task } from '../types'
 
 function Board({ projectId, filters }: { projectId: string; filters: Filters }) {
   const { data: tasks } = useSuspenseTasks(projectId)
-  const compact = useUiStore((s) => s.compactView)
+  const compact = usePreferences().compactView
   const move = useMoveTask(projectId)
   const del = useDeleteTask(projectId)
   const deferred = useDeferredValue(filters)

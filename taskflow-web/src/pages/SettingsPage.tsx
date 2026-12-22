@@ -1,5 +1,4 @@
-import { useShallow } from 'zustand/react/shallow'
-import { useUiStore } from '../store/useUiStore'
+import { usePreferences } from '../context/PreferencesContext'
 
 function Toggle({ label, description, checked, onChange }: { label: string; description: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
@@ -15,9 +14,7 @@ function Toggle({ label, description, checked, onChange }: { label: string; desc
 }
 
 export default function SettingsPage() {
-  const { darkMode, compactView, setDarkMode, setCompactView } = useUiStore(
-    useShallow((s) => ({ darkMode: s.darkMode, compactView: s.compactView, setDarkMode: s.setDarkMode, setCompactView: s.setCompactView })),
-  )
+  const { darkMode, compactView, setDarkMode, setCompactView } = usePreferences()
   return (
     <div className="mx-auto max-w-2xl">
       <h2 className="mb-6 text-2xl font-bold tracking-tight">Settings</h2>

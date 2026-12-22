@@ -1,12 +1,9 @@
 import { useEffect } from 'react'
 import { X } from 'lucide-react'
-import { useShallow } from 'zustand/react/shallow'
-import { useUiStore } from '../store/useUiStore'
 import { useAppDispatch, useAppSelector } from '../store/reduxStore'
 import { markAllRead, selectUnreadCount, selectUnreadNotifications } from '../store/notificationsSlice'
 
-export function NotificationDrawer() {
-  const { open, setOpen } = useUiStore(useShallow((s) => ({ open: s.notificationsOpen, setOpen: s.setNotificationsOpen })))
+export function NotificationDrawer({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
   const unread = useAppSelector(selectUnreadNotifications)
   const count = useAppSelector(selectUnreadCount)
   const dispatch = useAppDispatch()
