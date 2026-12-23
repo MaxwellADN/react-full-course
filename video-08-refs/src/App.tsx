@@ -57,7 +57,7 @@ export default function App() {
         <Fragment
           ref={(fragment) => {
             if (!fragment) return
-            setFragmentInfo(`Fragment has ${fragment.children.length} element children`)
+            setFragmentInfo(`Fragment ref attached: ${fragment.getClientRects().length} boxes measured`)
             // Ref callback cleanup: returned function runs on unmount / ref change.
             return () => setFragmentInfo('')
           }}
